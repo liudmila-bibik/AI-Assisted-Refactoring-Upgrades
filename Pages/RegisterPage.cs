@@ -8,6 +8,12 @@ namespace AutomationFramework.Pages;
 /// </summary>
 public class RegisterPage(IWebDriver driver) : BasePage(driver)
 {
+    public enum RegisterElement
+    {
+        RegisterHeading,
+        FirstNameField
+    }
+
     /// <summary>
     /// Checks whether current route is the register page.
     /// </summary>
@@ -17,19 +23,11 @@ public class RegisterPage(IWebDriver driver) : BasePage(driver)
     }
 
     /// <summary>
-    /// Checks whether the Register heading is visible.
+    /// Checks whether the requested register page element is visible.
     /// </summary>
-    public bool isRegisterHeadingVisible()
+    public bool isElementVisible(RegisterElement element)
     {
-        return isVisible(getRegisterHeading());
-    }
-
-    /// <summary>
-    /// Checks whether the first name field is visible.
-    /// </summary>
-    public bool isFirstNameFieldVisible()
-    {
-        return isVisible(getFirstNameInput());
+        return isVisible(getSelectorFor(element));
     }
 
     private static By getRegisterHeading()
@@ -40,5 +38,15 @@ public class RegisterPage(IWebDriver driver) : BasePage(driver)
     private static By getFirstNameInput()
     {
         return SelectorFactory.getByRole("textbox", "First Name");
+    }
+
+    private static By getSelectorFor(RegisterElement element)
+    {
+        return element switch
+        {
+            RegisterElement.RegisterHeading => getRegisterHeading(),
+            RegisterElement.FirstNameField => getFirstNameInput(),
+            _ => throw new ArgumentOutOfRangeException(nameof(element), element, "Unsupported register element.")
+        };
     }
 }
